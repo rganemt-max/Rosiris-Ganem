@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Infografia perfil profesional - Rosiris Ganem</title>
+  <style>
+    :root {
+      --ink: #16302f;
+      --muted: #506566;
+      --paper: #f7faf8;
+      --line: #d7e3de;
+      --green: #2f7d59;
+      --blue: #276a8f;
+      --gold: #b8842f;
+      --soft-green: #e8f3ee;
+      --soft-blue: #e7f0f5;
+      --soft-gold: #f5eddf;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #dfe9e5;
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.38;
+    }
+
+    .page {
+      width: min(980px, 100%);
+      margin: 0 auto;
+      background: var(--paper);
+      min-height: 100vh;
+      padding: 42px;
+    }
+
+    .header {
+      border-bottom: 4px solid var(--green);
+      padding-bottom: 22px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 38px;
+      line-height: 1.08;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      font-size: 18px;
+      color: var(--muted);
+      margin: 0;
+      max-width: 820px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 24px 0 12px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .section-title::before {
+      content: "";
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--green);
+      flex: 0 0 auto;
+    }
+
+    .formation {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .mini-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 15px 16px;
+    }
+
+    .mini-card strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .mini-card span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .profile {
+      background: #ffffff;
+      border-left: 5px solid var(--green);
+      padding: 16px 18px;
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+
+    .tracks {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .track {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .track-head {
+      padding: 14px 18px;
+      color: #ffffff;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .track:nth-child(1) .track-head {
+      background: var(--green);
+    }
+
+    .track:nth-child(2) .track-head {
+      background: var(--gold);
+    }
+
+    .track:nth-child(3) .track-head {
+      background: var(--blue);
+    }
+
+    .number {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      font-weight: 800;
+      font-size: 17px;
+    }
+
+    .track h2 {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.2;
+    }
+
+    .track-body {
+      padding: 16px 18px 18px;
+    }
+
+    .focus {
+      font-size: 15px;
+      color: var(--ink);
+      margin: 0 0 12px;
+      font-weight: 700;
+    }
+
+    .entities {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .entities li {
+      border-radius: 8px;
+      padding: 11px 12px;
+      font-size: 13px;
+      color: var(--muted);
+      min-height: 72px;
+    }
+
+    .track:nth-child(1) .entities li {
+      background: var(--soft-green);
+    }
+
+    .track:nth-child(2) .entities li {
+      background: var(--soft-gold);
+    }
+
+    .track:nth-child(3) .entities li {
+      background: var(--soft-blue);
+    }
+
+    .entities strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 3px;
+      font-size: 13px;
+    }
+
+    .summary {
+      margin-top: 18px;
+      background: var(--ink);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 18px 20px;
+      font-size: 16px;
+    }
+
+    .summary strong {
+      color: #bfe2d0;
+    }
+
+    @media (max-width: 760px) {
+      .page {
+        padding: 24px 18px;
+      }
+
+      h1 {
+        font-size: 30px;
+      }
+
+      .formation,
+      .entities {
+        grid-template-columns: 1fr;
+      }
+
+      .subtitle {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <div class="eyebrow">Perfil profesional y académico</div>
+      <h1>Rosiris Eneida Ganem Tamayo</h1>
+      <p class="subtitle">Geógrafa y magíster con experiencia en geomática aplicada al análisis ambiental, territorial y catastral.</p>
+    </header>
+
+    <section aria-label="Formacion">
+      <div class="section-title">Formación</div>
+      <div class="formation">
+        <div class="mini-card">
+          <strong>Magíster en Gestión de la Información y Tecnologías Geoespaciales</strong>
+          <span>Universidad Sergio Arboleda, Bogotá, 2025.</span>
+        </div>
+        <div class="mini-card">
+          <strong>Geógrafa</strong>
+          <span>Universidad de Córdoba, sede Montería.</span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Perfil">
+      <div class="section-title">Perfil de experiencia</div>
+      <div class="profile">
+        Geógrafa y magíster en Gestión de la Información y Tecnologías Geoespaciales, con experiencia en análisis territorial, ambiental y catastral a través del diseño de metodologías, modelamientos espaciales, zonificaciones y evaluación multicriterio. Mi perfil se orienta a transformar información geográfica, ambiental, predial e institucional en insumos técnicos para la planificación, gestión del riesgo, ordenamiento territorial, catastro, tierras y toma de decisiones.
+      </div>
+    </section>
+
+    <section aria-label="Lineas de profundizacion">
+      <div class="section-title">Líneas de profundización y entidades</div>
+      <div class="tracks">
+        <article class="track">
+          <div class="track-head">
+            <div class="number">1</div>
+            <h2>Percepción remota, modelamiento espacial y análisis ambiental</h2>
+          </div>
+          <div class="track-body">
+            <p class="focus">Campo fuerte: monitoreo ambiental, coberturas de la tierra, gestión del riesgo, detección de cambios, zonificaciones y modelamientos espaciales.</p>
+            <ul class="entities">
+              <li><strong>Corpomojana</strong>Seguimiento de inundaciones, mapeo de agua, puntos de calor y alertas tempranas en La Mojana.</li>
+              <li><strong>UNODC / SIMCI</strong>Procesamiento e interpretación de imágenes satelitales para censo de coca, monitoreo de cultivos de uso ilícito y detección de evidencias de minería de oro de aluvión; participación técnica y liderazgo en insumos e informes anuales.</li>
+              <li><strong>Parques Nacionales Naturales</strong>Análisis meteorológico, variabilidad climática, pronósticos, boletines y apoyo a sistemas de alerta temprana.</li>
+              <li><strong>Grupo Bioespacial / Corporación Natural SIG</strong>Coberturas de la tierra, análisis multitemporal, zonificación ambiental, humedales, fauna y conectividad ecológica.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="track">
+          <div class="track-head">
+            <div class="number">2</div>
+            <h2>Catastro, tierras y ordenamiento territorial</h2>
+          </div>
+          <div class="track-body">
+            <p class="focus">Campo fuerte: análisis predial, cartografía aplicada, catastro multipropósito, ordenamiento social de la propiedad rural y gestión territorial.</p>
+            <ul class="entities">
+              <li><strong>Agencia Nacional de Tierras</strong>Revisión técnica de insumos cartográficos, geográficos, catastrales, espaciales y ecosistémicos.</li>
+              <li><strong>Infométrika / USAID</strong>Procesos territoriales y prediales, análisis MTJ, control de calidad SIG, dashboards, reportes y análisis de información para catastro y tierras; coordinación de grupo para detección de cultivos ilícitos de coca en Tumaco, Nariño.</li>
+              <li><strong>Unidad de Restitución de Tierras</strong>Apoyo catastral en individualización de predios y solicitudes relacionadas con tierras despojadas y abandonadas.</li>
+              <li><strong>IGAC / CISP - ANT / PNUD</strong>Reconocimiento predial, actualización catastral, ordenamiento social de la propiedad rural y catastro multipropósito.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="track">
+          <div class="track-head">
+            <div class="number">3</div>
+            <h2>Datos espaciales, IDE y geovisores</h2>
+          </div>
+          <div class="track-body">
+            <p class="focus">Campo fuerte: estructuración, análisis, visualización y publicación de información geográfica para toma de decisiones.</p>
+            <ul class="entities">
+              <li><strong>PNUD</strong>Asociada técnica SIG: análisis de datos geográficos y satelitales, bases de datos geográficas e insumos de seguimiento.</li>
+              <li><strong>PNUD / INVERPAZ</strong>Consultoría individual en gestión y análisis de datos.</li>
+              <li><strong>Fondo Acción / MinAmbiente / CORMACARENA</strong>Componente ambiental del Catastro Multipropósito, OTA, determinantes ambientales y articulación institucional.</li>
+              <li><strong>Geovisores y tableros</strong>Experiencia en geovisores, dashboards, gestión estratégica de datos y herramientas SIG institucionales.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="summary" aria-label="Sintesis">
+      <strong>Síntesis:</strong> perfil que integra análisis territorial, modelamiento espacial, percepción remota, datos geoespaciales, catastro, tierras y gestión del riesgo, con experiencia en entidades públicas, cooperación internacional y proyectos territoriales.
+    </section>
+  </main>
+</body>
+</html>
